@@ -129,19 +129,21 @@ Perintah ini membuat database `pantauexp`, tabel `products`, dan mengisi 13 prod
 
 **Opsi A — Windows (paling mudah):**
 
-Klik dua kali **`start.bat`** di folder project. Skrip akan mencari PHP dari Laragon/XAMPP secara otomatis, menyalakan server, dan membuka <http://localhost:8000> di browser.
+Klik dua kali **`start.bat`** di folder project. Skrip akan mencari PHP dari Laragon/XAMPP secara otomatis, menyalakan server di jendela terpisah, menunggu sampai siap, lalu membuka <http://127.0.0.1:8000> di browser.
 
 **Opsi B — Terminal, jika `php` ada di PATH:**
 
 ```bash
 cd PantauExp
-php -S localhost:8000
+php -S 127.0.0.1:8000
 ```
+
+Buka **<http://127.0.0.1:8000>**. Gunakan `127.0.0.1`, bukan `localhost`, agar tidak tertukar antara IPv4 dan IPv6.
 
 Jika muncul pesan *`php : The term 'php' is not recognized`*, artinya PHP belum masuk PATH. Gunakan `start.bat`, atau panggil PHP dengan path lengkap, misalnya di Laragon:
 
 ```powershell
-& "C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe" -S localhost:8000
+& "C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe" -S 127.0.0.1:8000
 ```
 
 Cara permanen (sekali saja): tambahkan folder PHP ke **Environment Variables → Path** (User), lalu buka terminal baru.

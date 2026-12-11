@@ -107,11 +107,19 @@ Zona waktu aplikasi diatur ke **Asia/Makassar (WITA)** di `config/config.php`.
 
 ### 1. Siapkan database
 
-Pastikan server MySQL berjalan, lalu impor `database.sql`:
+Pastikan server MySQL berjalan (di Laragon: klik **Start All**), lalu impor `database.sql`:
 
 ```bash
 mysql -u root -p < database.sql
 ```
+
+Jika `mysql` juga tidak dikenali di PowerShell, gunakan path lengkap Laragon:
+
+```powershell
+& "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe" -u root < database.sql
+```
+
+Atau buka **Laragon → MySQL → Terminal** dan jalankan perintah impor di sana.
 
 Perintah ini membuat database `pantauexp`, tabel `products`, dan mengisi 13 produk demo. Tanggal demo dibuat relatif terhadap hari impor sehingga keempat status langsung terlihat.
 
@@ -119,16 +127,26 @@ Perintah ini membuat database `pantauexp`, tabel `products`, dan mengisi 13 prod
 
 ### 2. Jalankan aplikasi
 
-**Opsi A — PHP built-in server (paling cepat):**
+**Opsi A — Windows (paling mudah):**
+
+Klik dua kali **`start.bat`** di folder project. Skrip akan mencari PHP dari Laragon/XAMPP secara otomatis, menyalakan server, dan membuka <http://localhost:8000> di browser.
+
+**Opsi B — Terminal, jika `php` ada di PATH:**
 
 ```bash
 cd PantauExp
 php -S localhost:8000
 ```
 
-Buka <http://localhost:8000>.
+Jika muncul pesan *`php : The term 'php' is not recognized`*, artinya PHP belum masuk PATH. Gunakan `start.bat`, atau panggil PHP dengan path lengkap, misalnya di Laragon:
 
-**Opsi B — Laragon / XAMPP:**
+```powershell
+& "C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe" -S localhost:8000
+```
+
+Cara permanen (sekali saja): tambahkan folder PHP ke **Environment Variables → Path** (User), lalu buka terminal baru.
+
+**Opsi C — Laragon / XAMPP (via Apache):**
 
 Letakkan folder `PantauExp` di direktori web (`laragon/www` atau `htdocs`), lalu buka `http://localhost/PantauExp/`.
 

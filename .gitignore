@@ -22,3 +22,6 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Log obrolan lokal (bukan bagian aplikasi)
+freebuff-chat-*.md

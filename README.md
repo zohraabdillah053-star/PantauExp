@@ -105,7 +105,17 @@ Zona waktu aplikasi diatur ke **Asia/Makassar (WITA)** di `config/config.php`.
 
 ---
 
-## Cara menjalankan
+## Cara Menjalankan Aplikasi
+
+### Ringkasan cepat (3 langkah)
+
+| Langkah | Yang dilakukan | Hasil |
+|---|---|---|
+| 1 | Impor `database.sql` | Database `pantauexp`, tabel `products`, dan 13 produk demo |
+| 2 | Jalankan `start.bat` (Windows) atau `php -S 0.0.0.0:8000` | Server lokal aktif di port 8000 |
+| 3 | Buka <http://127.0.0.1:8000> | Dashboard siap dipakai, tanpa login |
+
+**Prasyarat:** PHP 8.0+ dengan ekstensi `pdo_mysql`, MySQL 8 (atau MariaDB 10.4+), dan browser modern. Tidak ada langkah `composer install` maupun `npm install` — Tailwind dan Lucide sudah disimpan di `assets/vendor/` sehingga UI tetap rapi tanpa internet (font Inter dimuat dari Google Fonts dan otomatis diganti font sistem bila offline).
 
 ### 1. Siapkan database
 
@@ -180,6 +190,150 @@ Catatan:
 - Buka **Dashboard** untuk melihat ringkasan.
 - Klik **Tambah Produk** untuk mencatat produk baru.
 - Gunakan **Produk** untuk mencari, memfilter, melihat detail, mengedit, atau menghapus produk.
+
+---
+
+## Cara Kerja Aplikasi
+
+Aplikasi ini tidak memakai framework maupun build tool. Setiap halaman adalah skrip PHP mandiri yang dijalankan **satu kali per permintaan**: membaca input, mengambil data dari MySQL, lalu mencetak HTML lengkap. Tidak ada state di server selain session (untuk token CSRF dan pesan flash).
+
+### 1. Siklus satu permintaan
+
+```
+Browser (GET/POST)
+   │
+   ├── index.php, products.php, product_create.php, product_show.php,
+   │   product_edit.php, product_delete.php
+   │        │
+   │        ├── includes/functions.php   → helper: e(), status, validasi, query
+   │        │        └── config/database.php → koneksi PDO (singleton)
+   │        │                 └── MySQL: pantauexp.products
+   │        ├── includes/header.php      → layout, sidebar, pesan flash
+   │        └── includes/footer.php      → pemuatan Lucide + app.js
+   │
+   └── HTML + CSS + JS dikirim kembali ke browser
+```
+
+1. Halaman memanggil `includes/functions.php`, yang otomatis membuka koneksi database lewat `db()`.
+2. Input dibaca dari `$_GET` (pencarian, filter, `id`) atau `$_POST` (formulir).
+3. Untuk permintaan POST: token CSRF diverifikasi → data divalidasi → `INSERT`/`UPDATE`/`DELETE` dijalankan dengan prepared statement → pesan flash disimpan di session → **redirect** (pola POST–Redirect–GET, sehingga refresh tidak mengirim ulang data).
+4. Data diambil dengan query `SELECT` dan di-escape saat dicetak.
+5. Setiap baris produk dihitung statusnya saat halaman dirender (lihat bagian berikut).
+6. `header.php` membungkus konten dengan sidebar dan navigasi, `footer.php` memuat ikon Lucide serta `app.js`.
+
+### 2. Perhitungan status (inti aplikasi)
+
+Kolom **status tidak disimpan di database**. Yang disimpan hanya `expiry_date`, dan status dihitung ulang setiap kali halaman dibuka:
+
+| Fungsi | Tugas |
+|---|---|
+| `today()` | Tanggal hari ini di zona **Asia/Makassar** (WITA), format `Y-m-d` |
+| `days_left($expiry)` | Selisih hari: positif (masih depan), `0` (hari ini), negatif (sudah lewat) |
+| `product_status($expiry)` | Mengubah selisih hari menjadi `safe`, `soon`, `today`, atau `expired` |
+| `status_meta($status)` | Label, warna badge, dan warna titik status |
+| `get_stats()` | Menghitung jumlah tiap status untuk dashboard |
+
+Contoh dengan tanggal hari ini **12 Desember 2026**:
+
+| `expiry_date` | `days_left()` | Status | Tampilan |
+|---|---|---|---|
+| 2026-12-11 | −1 | `expired` | Kedaluwarsa (merah) |
+| 2026-12-12 | 0 | `today` | Kedaluwarsa Hari Ini (oranye) |
+| 2026-12-13 | 1 | `soon` | Segera Kedaluwarsa (kuning) |
+| 2027-01-11 | 30 | `soon` | Segera Kedaluwarsa (kuning) |
+| 2027-01-12 | 31 | `safe` | Aman (pink) |
+
+Konsekuensinya:
+
+- **Tidak perlu cron job atau pembaruan manual.** Saat tanggal berganti, produk yang tadinya "Segera" otomatis menjadi "Kedaluwarsa Hari Ini" lalu "Kedaluwarsa" ketika halaman dibuka.
+- **Filter status dijalankan di PHP**, bukan di SQL, karena hasilnya bergantung pada tanggal hari ini. Query mengambil data lebih dulu, lalu `array_filter()` menyaring baris sesuai status.
+- **Statistik** dihitung dari satu query (`SELECT expiry_date FROM products`), lalu dikelompokkan per status. Produk kedaluwarsa hari ini ikut dihitung pada kartu "Kedaluwarsa".
+
+### 3. Session, CSRF, dan pesan flash
+
+- `session_start()` dipakai untuk menyimpan token CSRF dan pesan sekali tampil.
+- Token dibuat dengan `random_bytes(32)` dan dibandingkan memakai `hash_equals()`.
+- Setelah aksi berhasil/gagal, halaman melakukan redirect; pesan diambil sekali oleh `get_flash()` lalu dihapus, sehingga tidak muncul lagi saat halaman di-refresh.
+- Sesi formulir yang kedaluwarsa (token tidak cocok) ditolak dengan pesan "Sesi formulir tidak valid".
+
+### 4. Lapisan tampilan
+
+- **Tailwind CSS** dijalankan dari `assets/vendor/tailwind.min.js` (versi browser) dan membuat kelas utilitas saat halaman dimuat; `assets/css/app.css` menambahkan penyesuaian kecil (scrollbar, animasi, ukuran font input di HP).
+- **Lucide Icons** dirender oleh `assets/js/app.js` dengan mengganti elemen `data-lucide` menjadi SVG.
+- **`app.js`** juga menangani buka/tutup sidebar di HP, konfirmasi hapus, hitung karakter catatan, dan auto-hide notifikasi.
+
+---
+
+## Alur Kerja Aplikasi
+
+### A. Alur pengguna secara keseluruhan
+
+```
+Buka aplikasi → Dashboard (index.php)
+     │              ├── kartu Total / Aman / Segera / Kedaluwarsa
+     │              ├── daftar "Perlu Perhatian" (expired, today, soon)
+     │              └── ringkasan distribusi status
+     │
+     ├── Tambah Produk (product_create.php)
+     │        └── isi formulir → validasi → simpan → notifikasi → Daftar Produk
+     │
+     └── Produk (products.php)
+              ├── cari nama/merek, filter kategori, filter status, urutkan
+              ├── klik produk → Detail (product_show.php)
+              │        ├── Edit (product_edit.php) → simpan → kembali ke Detail
+              │        └── Hapus → konfirmasi → data terhapus → Daftar Produk
+              └── tambah produk baru dari halaman ini
+```
+
+### B. Alur menambah produk
+
+1. Pengguna membuka **Tambah Produk** (`product_create.php`). Formulir tampil kosong dengan jumlah default `1`.
+2. Pengguna mengisi nama, merek (opsional), kategori, jumlah, tanggal kedaluwarsa, dan catatan (opsional).
+3. Saat **Simpan Produk** ditekan, server memeriksa token CSRF.
+4. `validate_product()` memvalidasi seluruh isian. Bila ada yang salah, formulir ditampilkan lagi **dengan data yang sudah diisi** dan daftar pesan error; tidak ada data yang disimpan.
+5. Bila valid, data disimpan dengan `INSERT` (prepared statement), pesan sukses disimpan di session, lalu pengguna diarahkan ke **Daftar Produk**.
+6. Produk baru langsung tampil dengan badge status hasil perhitungan tanggal.
+
+### C. Alur mengedit produk
+
+1. Dari Daftar Produk atau halaman Detail, klik **Edit** → `product_edit.php?id=...`.
+2. ID divalidasi; bila tidak ada, pengguna dikembalikan ke daftar dengan pesan "Produk tidak ditemukan".
+3. Formulir terisi data lama. Setelah **Simpan Perubahan**, alurnya sama seperti tambah (CSRF → validasi → `UPDATE`), lalu diarahkan ke halaman Detail yang sudah diperbarui.
+
+### D. Alur menghapus produk
+
+1. Klik ikon **Hapus** → browser menampilkan dialog konfirmasi (atribut `data-confirm`).
+2. Bila disetujui, formulir mengirim **POST** berisi `id` dan token CSRF ke `product_delete.php`.
+3. Server menolak permintaan tanpa token yang sah, lalu menghapus baris dan menampilkan notifikasi.
+4. Menghapus lewat URL/`GET` tidak akan bekerja — handler hanya menerima POST.
+
+### E. Alur harian (otomatis, tanpa aksi pengguna)
+
+```
+Hari berganti (Asia/Makassar)
+        │
+        ▼
+Halaman dibuka → today() dan days_left() dihitung ulang
+        │
+        ▼
+Badge, kartu statistik, filter, dan "Perlu Perhatian" ikut berubah
+        │
+        ▼
+Aman (31 hari) → Segera (30 hari) → Hari Ini (0 hari) → Kedaluwarsa (−1 hari)
+```
+
+### F. Ringkasan status dalam satu diagram
+
+```
+            expiry_date
+                 │
+        ┌────────┴─────────┐
+        │        │         │
+   days < 0   days = 0   1 ≤ days ≤ 30        days > 30
+        │        │         │                    │
+   Kedaluwarsa  Hari Ini  Segera Kedaluwarsa    Aman
+     (merah)    (oranye)      (kuning)          (pink)
+```
 
 ---
 

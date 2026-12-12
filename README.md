@@ -4,11 +4,13 @@ Aplikasi web untuk mencatat dan memantau tanggal kedaluwarsa produk sehari-hari:
 
 Dibangun dengan **PHP Native 8+**, **MySQL**, **PDO (prepared statements)**, **Tailwind CSS**, dan **Lucide Icons**. Tidak memerlukan login — aplikasi langsung bisa dipakai.
 
+> **Demo live:** <https://pantauexp.infinityfreeapp.com> — langsung bisa dicoba tanpa login. Untuk mencoba di komputer sendiri, ikuti bagian [Cara Menjalankan Aplikasi](#cara-menjalankan-aplikasi).
+
 ---
 
 ## Tampilan Aplikasi
 
-Berikut tangkapan layar aplikasi saat berjalan di <http://127.0.0.1:8000> (berkas gambar ada di folder `capture/`).
+Berikut tangkapan layar aplikasi (berkas gambar ada di folder `capture/`). Tampilannya sama dengan [demo live](https://pantauexp.infinityfreeapp.com).
 
 **1. Dashboard** — kartu statistik, ringkasan distribusi status, dan daftar "Perlu Perhatian".
 

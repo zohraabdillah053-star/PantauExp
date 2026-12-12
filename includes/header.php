@@ -38,8 +38,8 @@ $navItems = [
 <div class="min-h-screen lg:flex">
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0">
-        <div class="flex h-16 items-center gap-3 border-b border-slate-100 px-6">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0">
+        <div class="flex h-16 shrink-0 items-center gap-3 border-b border-slate-100 px-5">
             <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500 text-white shadow-sm">
                 <i data-lucide="scan-barcode" class="h-5 w-5"></i>
             </span>
@@ -47,9 +47,12 @@ $navItems = [
                 <p class="text-base font-bold leading-tight text-slate-900"><?= e(APP_NAME) ?></p>
                 <p class="text-[11px] font-medium text-slate-400">Pemantau Kedaluwarsa</p>
             </div>
+            <button id="sidebarClose" type="button" class="ml-auto rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 lg:hidden" aria-label="Tutup menu">
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
         </div>
 
-        <nav class="space-y-1 px-3 py-5">
+        <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
             <p class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Menu Utama</p>
             <?php foreach ($navItems as $item): ?>
                 <?php $isActive = $activePage === $item['key']; ?>
@@ -64,7 +67,7 @@ $navItems = [
             <?php endforeach; ?>
         </nav>
 
-        <div class="absolute inset-x-0 bottom-0 p-4">
+        <div class="mt-auto shrink-0 p-4">
             <div class="rounded-2xl bg-gradient-to-br from-pink-500 to-pink-600 p-4 text-white">
                 <div class="flex items-center gap-2">
                     <i data-lucide="clock" class="h-4 w-4"></i>

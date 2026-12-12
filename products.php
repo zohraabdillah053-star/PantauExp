@@ -35,14 +35,14 @@ require __DIR__ . '/includes/header.php';
 
     <!-- Filter -->
     <form method="get" action="products.php" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-12">
-            <div class="relative xl:col-span-4">
+        <div class="grid grid-cols-2 gap-3 xl:grid-cols-12">
+            <div class="relative col-span-2 xl:col-span-4">
                 <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
                 <input type="text" name="q" value="<?= e($search) ?>" placeholder="Cari nama atau merek produk..."
                        class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
             </div>
 
-            <div class="xl:col-span-3">
+            <div class="col-span-2 sm:col-span-1 xl:col-span-3">
                 <select name="category" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
                     <option value="">Semua Kategori</option>
                     <?php foreach (categories() as $cat): ?>
@@ -51,7 +51,7 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </div>
 
-            <div class="xl:col-span-2">
+            <div class="col-span-1 xl:col-span-2">
                 <select name="status" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
                     <?php foreach ($statusOptions as $value => $label): ?>
                         <option value="<?= e($value) ?>" <?= $status === $value ? 'selected' : '' ?>><?= e($label) ?></option>
@@ -59,7 +59,7 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </div>
 
-            <div class="xl:col-span-2">
+            <div class="col-span-1 xl:col-span-2">
                 <select name="sort" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
                     <?php foreach ($sortOptions as $value => $label): ?>
                         <option value="<?= e($value) ?>" <?= $sort === $value ? 'selected' : '' ?>><?= e($label) ?></option>
@@ -67,7 +67,7 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </div>
 
-            <div class="flex gap-2 xl:col-span-1">
+            <div class="col-span-2 flex gap-2 xl:col-span-1">
                 <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-pink-500 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-pink-600" title="Terapkan filter">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                 </button>
@@ -82,7 +82,7 @@ require __DIR__ . '/includes/header.php';
 
     <!-- Tabel produk -->
     <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-5">
             <div>
                 <h2 class="text-base font-semibold text-slate-900">Data Produk</h2>
                 <p class="text-xs text-slate-400">Menampilkan <?= count($products) ?> produk<?= $hasFilter ? ' sesuai filter' : '' ?></p>
@@ -110,8 +110,73 @@ require __DIR__ . '/includes/header.php';
                 </div>
             </div>
         <?php else: ?>
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[860px] text-left text-sm">
+            <!-- Daftar kartu untuk layar kecil -->
+            <div class="divide-y divide-slate-100 md:hidden">
+                <?php foreach ($products as $row): ?>
+                    <?php
+                    $cardStatus = product_status($row['expiry_date']);
+                    $cardMeta   = status_meta($cardStatus);
+                    $cardDays   = days_left($row['expiry_date']);
+                    ?>
+                    <div class="px-4 py-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <a href="product_show.php?id=<?= (int) $row['id'] ?>" class="block truncate text-sm font-semibold text-slate-800">
+                                    <?= e($row['name']) ?>
+                                </a>
+                                <p class="mt-0.5 truncate text-xs text-slate-400"><?= $row['brand'] ? e($row['brand']) : 'Tanpa merek' ?></p>
+                            </div>
+                            <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset <?= e($cardMeta['badge']) ?>">
+                                <span class="h-1.5 w-1.5 rounded-full <?= e($cardMeta['dot']) ?>"></span>
+                                <?= e($cardMeta['label']) ?>
+                            </span>
+                        </div>
+
+                        <div class="mt-3 grid grid-cols-2 gap-2 text-xs text-slate-500">
+                            <p class="flex min-w-0 items-center gap-1.5">
+                                <i data-lucide="tag" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>
+                                <span class="truncate"><?= e($row['category']) ?></span>
+                            </p>
+                            <p class="flex items-center gap-1.5">
+                                <i data-lucide="boxes" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>
+                                <?= (int) $row['quantity'] ?> unit
+                            </p>
+                            <p class="flex items-center gap-1.5">
+                                <i data-lucide="calendar-days" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>
+                                <?= e(format_date($row['expiry_date'])) ?>
+                            </p>
+                            <p class="flex items-center gap-1.5 font-medium <?= $cardDays < 0 ? 'text-red-600' : ($cardDays <= SOON_DAYS ? 'text-amber-600' : 'text-pink-600') ?>">
+                                <i data-lucide="clock" class="h-3.5 w-3.5 shrink-0"></i>
+                                <?= e(days_left_label($row['expiry_date'])) ?>
+                            </p>
+                        </div>
+
+                        <div class="mt-3 flex items-center gap-2">
+                            <a href="product_show.php?id=<?= (int) $row['id'] ?>"
+                               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600">
+                                <i data-lucide="eye" class="h-3.5 w-3.5"></i> Lihat
+                            </a>
+                            <a href="product_edit.php?id=<?= (int) $row['id'] ?>"
+                               class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600">
+                                <i data-lucide="pencil" class="h-3.5 w-3.5"></i> Edit
+                            </a>
+                            <form method="post" action="product_delete.php" class="flex-1"
+                                  data-confirm="Hapus produk &quot;<?= e($row['name']) ?>&quot;? Tindakan ini tidak bisa dibatalkan.">
+                                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                                <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
+                                <button type="submit"
+                                        class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600">
+                                    <i data-lucide="trash-2" class="h-3.5 w-3.5"></i> Hapus
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- Tabel untuk layar lebar -->
+            <div class="hidden overflow-x-auto md:block">
+                <table class="w-full min-w-[720px] text-left text-sm">
                     <thead>
                         <tr class="border-b border-slate-100 bg-slate-50/70 text-xs uppercase tracking-wide text-slate-500">
                             <th class="px-5 py-3 font-semibold">Produk</th>

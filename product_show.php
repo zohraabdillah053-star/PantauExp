@@ -33,8 +33,8 @@ require __DIR__ . '/includes/header.php';
     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div class="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-7">
             <div class="flex items-start gap-4">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-pink-50 text-pink-500">
-                    <i data-lucide="package" class="h-7 w-7"></i>
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-pink-50 text-pink-500 sm:h-14 sm:w-14">
+                    <i data-lucide="package" class="h-6 w-6 sm:h-7 sm:w-7"></i>
                 </span>
                 <div class="min-w-0">
                     <h2 class="text-xl font-bold text-slate-900"><?= e($product['name']) ?></h2>
@@ -46,18 +46,18 @@ require __DIR__ . '/includes/header.php';
                 </div>
             </div>
 
-            <div class="flex shrink-0 gap-2">
+            <div class="flex w-full gap-2 sm:w-auto sm:shrink-0">
                 <a href="product_edit.php?id=<?= (int) $product['id'] ?>"
-                   class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
+                   class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 sm:flex-none">
                     <i data-lucide="pencil" class="h-4 w-4"></i>
                     Edit
                 </a>
-                <form method="post" action="product_delete.php"
+                <form method="post" action="product_delete.php" class="flex-1 sm:flex-none"
                       data-confirm="Hapus produk &quot;<?= e($product['name']) ?>&quot;? Tindakan ini tidak bisa dibatalkan.">
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="id" value="<?= (int) $product['id'] ?>">
                     <button type="submit"
-                            class="inline-flex items-center gap-2 rounded-xl border border-red-200 px-3.5 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-3.5 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50">
                         <i data-lucide="trash-2" class="h-4 w-4"></i>
                         Hapus
                     </button>
@@ -84,24 +84,24 @@ require __DIR__ . '/includes/header.php';
         </div>
 
         <dl class="divide-y divide-slate-100">
-            <div class="flex items-start gap-4 px-5 py-4 sm:px-7">
-                <dt class="w-40 shrink-0 text-sm text-slate-500">Kategori</dt>
+            <div class="flex flex-col gap-0.5 px-4 py-4 sm:flex-row sm:items-start sm:gap-4 sm:px-7">
+                <dt class="shrink-0 text-xs uppercase tracking-wide text-slate-400 sm:w-40 sm:text-sm sm:normal-case sm:tracking-normal sm:text-slate-500">Kategori</dt>
                 <dd class="text-sm font-medium text-slate-800"><?= e($product['category']) ?></dd>
             </div>
-            <div class="flex items-start gap-4 px-5 py-4 sm:px-7">
-                <dt class="w-40 shrink-0 text-sm text-slate-500">Merek</dt>
+            <div class="flex flex-col gap-0.5 px-4 py-4 sm:flex-row sm:items-start sm:gap-4 sm:px-7">
+                <dt class="shrink-0 text-xs uppercase tracking-wide text-slate-400 sm:w-40 sm:text-sm sm:normal-case sm:tracking-normal sm:text-slate-500">Merek</dt>
                 <dd class="text-sm font-medium text-slate-800"><?= $product['brand'] ? e($product['brand']) : '—' ?></dd>
             </div>
-            <div class="flex items-start gap-4 px-5 py-4 sm:px-7">
-                <dt class="w-40 shrink-0 text-sm text-slate-500">Catatan</dt>
+            <div class="flex flex-col gap-0.5 px-4 py-4 sm:flex-row sm:items-start sm:gap-4 sm:px-7">
+                <dt class="shrink-0 text-xs uppercase tracking-wide text-slate-400 sm:w-40 sm:text-sm sm:normal-case sm:tracking-normal sm:text-slate-500">Catatan</dt>
                 <dd class="text-sm text-slate-700"><?= $product['notes'] ? nl2br(e($product['notes'])) : '—' ?></dd>
             </div>
-            <div class="flex items-start gap-4 px-5 py-4 sm:px-7">
-                <dt class="w-40 shrink-0 text-sm text-slate-500">Ditambahkan</dt>
+            <div class="flex flex-col gap-0.5 px-4 py-4 sm:flex-row sm:items-start sm:gap-4 sm:px-7">
+                <dt class="shrink-0 text-xs uppercase tracking-wide text-slate-400 sm:w-40 sm:text-sm sm:normal-case sm:tracking-normal sm:text-slate-500">Ditambahkan</dt>
                 <dd class="text-sm text-slate-700"><?= e(date('d M Y H:i', strtotime($product['created_at']))) ?> WITA</dd>
             </div>
-            <div class="flex items-start gap-4 px-5 py-4 sm:px-7">
-                <dt class="w-40 shrink-0 text-sm text-slate-500">Terakhir diperbarui</dt>
+            <div class="flex flex-col gap-0.5 px-4 py-4 sm:flex-row sm:items-start sm:gap-4 sm:px-7">
+                <dt class="shrink-0 text-xs uppercase tracking-wide text-slate-400 sm:w-40 sm:text-sm sm:normal-case sm:tracking-normal sm:text-slate-500">Terakhir diperbarui</dt>
                 <dd class="text-sm text-slate-700"><?= e(date('d M Y H:i', strtotime($product['updated_at']))) ?> WITA</dd>
             </div>
         </dl>

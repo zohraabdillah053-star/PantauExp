@@ -10,18 +10,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
     const toggle  = document.getElementById('sidebarToggle');
+    const close   = document.getElementById('sidebarClose');
 
     const openSidebar = () => {
         sidebar?.classList.remove('-translate-x-full');
         overlay?.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden', 'lg:overflow-auto');
     };
     const closeSidebar = () => {
         sidebar?.classList.add('-translate-x-full');
         overlay?.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden', 'lg:overflow-auto');
     };
 
     toggle?.addEventListener('click', openSidebar);
+    close?.addEventListener('click', closeSidebar);
     overlay?.addEventListener('click', closeSidebar);
+
+    // Tutup menu dengan tombol Escape
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeSidebar();
+        }
+    });
+
+    // Pastikan menu tertutup saat layar diperbesar ke desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+            closeSidebar();
+        }
+    });
 
     // Auto-hilangkan pesan flash setelah 5 detik
     const flash = document.getElementById('flashMessage');

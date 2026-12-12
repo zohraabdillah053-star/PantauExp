@@ -83,11 +83,11 @@ $errClass   = 'border-red-300 bg-red-50/50 focus:border-red-400 focus:ring-red-1
 
     <div class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
         <a href="<?= $isEdit ? 'product_show.php?id=' . (int) ($productId ?? 0) : 'products.php' ?>"
-           class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
+           class="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 sm:w-auto">
             Batal
         </a>
         <button type="submit"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-pink-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-pink-600">
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-pink-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-pink-600 sm:w-auto">
             <i data-lucide="<?= $isEdit ? 'save' : 'plus' ?>" class="h-4 w-4"></i>
             <?= e($submitLabel) ?>
         </button>

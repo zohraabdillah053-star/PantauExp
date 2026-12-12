@@ -54,7 +54,7 @@ require __DIR__ . '/includes/header.php';
 <div class="animate-fade-up space-y-6">
 
     <!-- Sambutan -->
-    <section class="overflow-hidden rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-500 to-pink-600 px-6 py-6 text-white shadow-sm sm:px-8">
+    <section class="overflow-hidden rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-500 to-pink-600 p-5 text-white shadow-sm sm:px-8 sm:py-6">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-pink-100">Selamat datang kembali</p>
@@ -65,7 +65,7 @@ require __DIR__ . '/includes/header.php';
                 </p>
             </div>
             <a href="product_create.php"
-               class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-pink-600 shadow-sm transition hover:bg-pink-50">
+               class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-pink-600 shadow-sm transition hover:bg-pink-50 sm:w-auto">
                 <i data-lucide="plus" class="h-4 w-4"></i>
                 Tambah Produk
             </a>
@@ -73,17 +73,17 @@ require __DIR__ . '/includes/header.php';
     </section>
 
     <!-- Kartu statistik -->
-    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <section class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <?php foreach ($cards as $card): ?>
             <a href="<?= e($card['href']) ?>"
-               class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-pink-200 hover:shadow-md">
+               class="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-pink-200 hover:shadow-md sm:p-5">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-sm font-medium text-slate-500"><?= e($card['label']) ?></p>
-                        <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900"><?= (int) $card['value'] ?></p>
+                        <p class="text-xs font-medium leading-snug text-slate-500 sm:text-sm"><?= e($card['label']) ?></p>
+                        <p class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"><?= (int) $card['value'] ?></p>
                     </div>
-                    <span class="flex h-11 w-11 items-center justify-center rounded-xl <?= e($card['tone']) ?>">
-                        <i data-lucide="<?= e($card['icon']) ?>" class="h-5 w-5"></i>
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 <?= e($card['tone']) ?>">
+                        <i data-lucide="<?= e($card['icon']) ?>" class="h-4 w-4 sm:h-5 sm:w-5"></i>
                     </span>
                 </div>
                 <p class="mt-3 flex items-center gap-1 text-xs text-slate-400">
@@ -121,7 +121,7 @@ require __DIR__ . '/includes/header.php';
                         $status = product_status($row['expiry_date']);
                         $meta   = status_meta($status);
                         ?>
-                        <li class="flex items-center gap-4 px-5 py-3.5">
+                        <li class="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5">
                             <span class="h-2.5 w-2.5 shrink-0 rounded-full <?= e($meta['dot']) ?>"></span>
                             <div class="min-w-0 flex-1">
                                 <a href="product_show.php?id=<?= (int) $row['id'] ?>" class="block truncate text-sm font-semibold text-slate-800 hover:text-pink-600">

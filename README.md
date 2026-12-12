@@ -6,6 +6,24 @@ Dibangun dengan **PHP Native 8+**, **MySQL**, **PDO (prepared statements)**, **T
 
 ---
 
+## Tampilan Aplikasi
+
+Berikut tangkapan layar aplikasi saat berjalan di <http://127.0.0.1:8000> (berkas gambar ada di folder `capture/`).
+
+**1. Dashboard** — kartu statistik, ringkasan distribusi status, dan daftar "Perlu Perhatian".
+
+![Dashboard PantauExp: statistik produk aman, segera kedaluwarsa, dan kedaluwarsa](capture/dashboard.png)
+
+**2. Daftar Produk** — pencarian, filter kategori/status, dan tabel produk dengan label status berwarna.
+
+![Daftar Produk PantauExp: tabel produk dengan filter dan label status](capture/daftar-produk.png)
+
+**3. Tambah Produk** — formulir input dengan validasi dan penghitung catatan.
+
+![Formulir Tambah Produk PantauExp](capture/tambah-produk.png)
+
+---
+
 ## Fitur
 
 - **Dashboard statistik** — total produk, produk aman, segera kedaluwarsa, dan kedaluwarsa, lengkap dengan ringkasan distribusi status dan daftar "Perlu Perhatian".
@@ -49,6 +67,10 @@ PantauExp/
 │   ├── header.php         # Layout header + sidebar
 │   ├── footer.php         # Layout footer
 │   └── product_form.php   # Partial formulir produk (tambah/edit)
+├── capture/
+│   ├── dashboard.png      # Screenshot dashboard (dipakai di README)
+│   ├── daftar-produk.png  # Screenshot daftar produk
+│   └── tambah-produk.png  # Screenshot formulir tambah produk
 └── assets/
     ├── css/app.css        # Gaya tambahan
     ├── js/app.js          # Interaksi UI (sidebar, konfirmasi hapus, dll.)

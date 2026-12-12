@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PantauExp — Dokumentasi Aplikasi</title>
+<style>
+  :root{
+    --pink:#ec4899; --pink-dark:#be185d; --pink-soft:#fce7f3;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --paper:#ffffff;
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  @page{ size:A4; margin:16mm 15mm; }
+  body{
+    margin:0; color:var(--ink); background:var(--paper);
+    font-family:"Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size:10.2pt; line-height:1.55;
+  }
+  h1,h2,h3,h4{ margin:0; line-height:1.25; }
+  p{ margin:0 0 8pt; }
+  code, pre, .mono{ font-family:Consolas, "Courier New", monospace; }
+  code{ font-size:9.2pt; background:#f1f5f9; padding:1px 4px; border-radius:3px; color:#9d174d; }
+  pre{
+    margin:6pt 0 12pt; padding:9pt 11pt; font-size:8.6pt; line-height:1.45;
+    background:#f8fafc; border:1px solid var(--line); border-left:3px solid var(--pink);
+    border-radius:4px; white-space:pre; overflow:hidden; page-break-inside:avoid;
+  }
+  pre code{ background:none; padding:0; color:#1e293b; font-size:8.6pt; }
+
+  /* ---------- cover ---------- */
+  .cover{ height:250mm; display:flex; flex-direction:column; page-break-after:always; }
+  .cover-bar{ height:6mm; background:linear-gradient(90deg,var(--pink),var(--pink-dark)); border-radius:2px; }
+  .cover-body{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .brand{ display:flex; align-items:center; gap:10pt; margin-bottom:26pt; }
+  .brand-mark{
+    width:16mm; height:16mm; border-radius:4mm; background:var(--pink);
+    color:#fff; font-weight:700; font-size:16pt; display:flex; align-items:center; justify-content:center;
+  }
+  .brand-name{ font-size:16pt; font-weight:700; letter-spacing:-.2pt; }
+  .brand-sub{ font-size:9pt; color:var(--muted); text-transform:uppercase; letter-spacing:.8pt; }
+  .cover h1{ font-size:31pt; letter-spacing:-.8pt; margin-bottom:10pt; }
+  .cover .lead{ font-size:12pt; color:#334155; max-width:135mm; margin-bottom:22pt; }
+  .cover-meta{ border-top:1px solid var(--line); padding-top:12pt; font-size:9.6pt; color:#475569; max-width:150mm; }
+  .cover-meta div{ margin-bottom:4pt; }
+  .cover-meta b{ color:var(--ink); }
+  .cover-url{
+    display:inline-block; margin-top:16pt; padding:7pt 12pt; border-radius:999px;
+    background:var(--pink-soft); color:var(--pink-dark); font-weight:600; font-size:10pt;
+  }
+
+  /* ---------- headings ---------- */
+  .section{ page-break-before:always; }
+  h2{
+    font-size:16pt; letter-spacing:-.3pt; padding-bottom:6pt; margin:0 0 12pt;
+    border-bottom:2px solid var(--pink);
+  }
+  h2 .num{ color:var(--pink); margin-right:6pt; }
+  h3{ font-size:11.6pt; margin:14pt 0 6pt; color:#0b1220; }
+  h4{ font-size:10.4pt; margin:10pt 0 4pt; color:#334155; }
+  .muted{ color:var(--muted); }
+  .note{
+    background:#fdf2f8; border:1px solid #fbcfe8; border-left:3px solid var(--pink);
+    padding:8pt 11pt; border-radius:4px; font-size:9.4pt; margin:8pt 0 12pt;
+    page-break-inside:avoid;
+  }
+  .note b{ color:var(--pink-dark); }
+
+  /* ---------- tables ---------- */
+  table{ width:100%; border-collapse:collapse; margin:6pt 0 12pt; font-size:9.2pt; page-break-inside:avoid; }
+  thead th{
+    background:var(--pink-soft); color:#9d174d; text-align:left; font-weight:600;
+    padding:5pt 7pt; border:1px solid #f9a8d4;
+  }
+  td{ padding:5pt 7pt; border:1px solid var(--line); vertical-align:top; }
+  tbody tr:nth-child(even) td{ background:#fbfdff; }
+
+  /* ---------- figures ---------- */
+  figure{ margin:8pt 0 14pt; page-break-inside:avoid; }
+  figure img{ width:100%; display:block; border:1px solid var(--line); border-radius:5px; }
+  figcaption{ font-size:8.8pt; color:var(--muted); margin-top:4pt; }
+
+  ul, ol{ margin:0 0 10pt; padding-left:16pt; }
+  li{ margin-bottom:3pt; }
+  .pill{
+    display:inline-block; padding:1pt 7pt; border-radius:999px; font-size:8.4pt; font-weight:600;
+    border:1px solid transparent; vertical-align:middle;
+  }
+  .p-safe{ background:#fdf2f8; color:#be185d; border-color:#fbcfe8; }
+  .p-soon{ background:#fef9c3; color:#a16207; border-color:#fde68a; }
+  .p-today{ background:#ffedd5; color:#c2410c; border-color:#fdba74; }
+  .p-exp{ background:#fee2e2; color:#b91c1c; border-color:#fecaca; }
+
+  /* ---------- toc ---------- */
+  .toc{ list-style:none; padding:0; margin:0; font-size:10.4pt; }
+  .toc li{ display:flex; align-items:baseline; gap:6pt; margin-bottom:7pt; }
+  .toc .n{ color:var(--pink); font-weight:700; width:16pt; }
+  .toc .t{ font-weight:600; }
+  .toc .d{ flex:1; border-bottom:1px dotted #cbd5e1; transform:translateY(-3px); }
+  .toc .s{ color:var(--muted); font-size:9pt; }
+  .foot{ margin-top:16pt; padding-top:8pt; border-top:1px solid var(--line); font-size:8.6pt; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="cover-bar"></div>
+  <div class="cover-body">
+    <div class="brand">
+      <div class="brand-mark">⚡</div>
+      <div>
+        <div class="brand-name">PantauExp</div>
+        <div class="brand-sub">Pemantau Kedaluwarsa</div>
+      </div>
+    </div>
+
+    <h1>Sistem Pemantauan<br>Kedaluwarsa Produk</h1>
+    <p class="lead">Dokumentasi aplikasi: fitur, struktur data, cara menjalankan, cara kerja, dan alur kerja.</p>
+
+    <div class="cover-meta">
+      <div><b>Teknologi:</b> PHP Native 8+, MySQL, PDO prepared statements, Tailwind CSS, Lucide Icons</div>
+      <div><b>Zona waktu:</b> Asia/Makassar (WITA)</div>
+      <div><b>Login:</b> tidak diperlukan — aplikasi langsung dipakai</div>
+      <div><b>Tanggal dokumen:</b> 12 Desember 2026</div>
+    </div>
+
+    <div class="cover-url">Demo live: https://pantauexp.infinityfreeapp.com</div>
+  </div>
+</section>
+
+<!-- ============ TOC ============ -->
+<section>
+  <h2>Daftar Isi</h2>
+  <ul class="toc">
+    <li><span class="n">1</span><span class="t">Tentang Aplikasi</span><span class="d"></span><span class="s">fitur &amp; aturan status</span></li>
+    <li><span class="n">2</span><span class="t">Tampilan Aplikasi</span><span class="d"></span><span class="s">tangkapan layar</span></li>
+    <li><span class="n">3</span><span class="t">Struktur Proyek</span><span class="d"></span><span class="s">susunan file</span></li>
+    <li><span class="n">4</span><span class="t">Struktur Database</span><span class="d"></span><span class="s">tabel products</span></li>
+    <li><span class="n">5</span><span class="t">Konfigurasi</span><span class="d"></span><span class="s">database &amp; zona waktu</span></li>
+    <li><span class="n">6</span><span class="t">Cara Menjalankan Aplikasi</span><span class="d"></span><span class="s">lokal &amp; jaringan</span></li>
+    <li><span class="n">7</span><span class="t">Cara Kerja Aplikasi</span><span class="d"></span><span class="s">siklus permintaan &amp; status</span></li>
+    <li><span class="n">8</span><span class="t">Alur Kerja Aplikasi</span><span class="d"></span><span class="s">alur pengguna &amp; data</span></li>
+    <li><span class="n">9</span><span class="t">Keamanan &amp; Validasi</span><span class="d"></span><span class="s">proteksi input</span></li>
+  </ul>
+
+  <div class="note">
+    <b>Ringkas:</b> PantauExp mencatat produk sehari-hari (makanan, minuman, obat, kosmetik, kebutuhan rumah tangga)
+    beserta tanggal kedaluwarsanya. Status setiap produk dihitung otomatis setiap hari, tanpa cron job dan tanpa
+    pembaruan manual.
+  </div>
+</section>
+
+<!-- ============ 1 TENTANG ============ -->
+<section class="section">
+  <h2><span class="num">1.</span>Tentang Aplikasi</h2>
+
+  <p>Aplikasi web untuk mencatat dan memantau tanggal kedaluwarsa produk sehari-hari: makanan, minuman,
+  obat-obatan, kosmetik, dan kebutuhan rumah tangga. Status setiap produk dihitung otomatis setiap hari,
+  sehingga pengguna tahu produk mana yang masih aman, hampir kedaluwarsa, atau sudah lewat.</p>
+
+  <p>Dibangun dengan <b>PHP Native 8+</b>, <b>MySQL</b>, <b>PDO (prepared statements)</b>,
+  <b>Tailwind CSS</b>, dan <b>Lucide Icons</b>. Tidak memerlukan login — aplikasi langsung bisa dipakai.</p>
+
+  <h3>Fitur</h3>
+  <ul>
+    <li><b>Dashboard statistik</b> — total produk, produk aman, segera kedaluwarsa, dan kedaluwarsa, lengkap dengan ringkasan distribusi status dan daftar "Perlu Perhatian".</li>
+    <li><b>CRUD produk lengkap</b> — tambah, lihat detail, edit, dan hapus produk.</li>
+    <li><b>Pemantauan otomatis</b> — status dihitung dari tanggal kedaluwarsa terhadap tanggal hari ini (zona Asia/Makassar), tanpa pembaruan manual.</li>
+    <li><b>Pencarian &amp; filter</b> — cari berdasarkan nama/merek, filter kategori, filter status, dan urutkan data.</li>
+    <li><b>Data demo</b> — 13 produk contoh yang mencakup keempat status.</li>
+    <li><b>UI responsif</b> — sidebar, kartu statistik, tabel produk, dan formulir yang nyaman di desktop maupun ponsel.</li>
+  </ul>
+
+  <h3>Aturan status</h3>
+  <table>
+    <thead>
+      <tr><th style="width:32%">Status</th><th style="width:38%">Kondisi</th><th>Warna label</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Aman</td><td>Lebih dari 30 hari lagi</td><td><span class="pill p-safe">Pink</span></td></tr>
+      <tr><td>Segera Kedaluwarsa</td><td>0–30 hari lagi</td><td><span class="pill p-soon">Kuning</span></td></tr>
+      <tr><td>Kedaluwarsa Hari Ini</td><td>Tanggal kedaluwarsa = hari ini</td><td><span class="pill p-today">Oranye</span></td></tr>
+      <tr><td>Kedaluwarsa</td><td>Tanggal sudah terlewati</td><td><span class="pill p-exp">Merah</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>Catatan filter:</b> pilihan <b>Kedaluwarsa</b> menampilkan produk yang sudah lewat <b>dan</b> yang
+    kedaluwarsa hari ini. Pilihan <b>Kedaluwarsa Hari Ini</b> khusus menampilkan produk dengan tanggal hari ini.
+    Kartu statistik "Kedaluwarsa" juga menghitung produk kedaluwarsa hari ini.
+  </div>
+</section>
+
+<!-- ============ 2 TAMPILAN ============ -->
+<section class="section">
+  <h2><span class="num">2.</span>Tampilan Aplikasi</h2>
+  <p class="muted">Tampilan di bawah sama dengan versi demo live. Berkas gambar asli ada di folder <code>capture/</code>.</p>
+
+  <figure>
+    <img src="../capture/dashboard.png" alt="Dashboard PantauExp">
+    <figcaption><b>Gambar 1.</b> Dashboard — kartu statistik, ringkasan distribusi status, dan daftar "Perlu Perhatian".</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../capture/daftar-produk.png" alt="Daftar Produk PantauExp">
+    <figcaption><b>Gambar 2.</b> Daftar Produk — pencarian, filter kategori/status, dan tabel produk dengan label status berwarna.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../capture/tambah-produk.png" alt="Formulir Tambah Produk PantauExp">
+    <figcaption><b>Gambar 3.</b> Tambah Produk — formulir input dengan validasi dan penghitung catatan.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 3 STRUKTUR PROYEK ============ -->
+<section class="section">
+  <h2><span class="num">3.</span>Struktur Proyek</h2>
+  <pre><code>PantauExp/
+├── index.php              # Dashboard statistik
+├── products.php           # Daftar produk + pencarian &amp; filter
+├── product_create.php     # Formulir tambah produk
+├── product_show.php       # Detail produk
+├── product_edit.php       # Formulir edit produk
+├── product_delete.php     # Handler hapus (POST + CSRF)
+├── database.sql           # Skema database + data demo
+├── start.bat              # Jalankan server lokal + akses LAN
+├── allow_firewall.bat     # Buka port 8000 di firewall Windows
+├── capture/               # Screenshot untuk dokumentasi
+├── config/
+│   ├── config.php         # Konfigurasi DB, zona waktu, batas status
+│   └── database.php       # Koneksi PDO
+├── includes/
+│   ├── functions.php      # Helper: status, validasi, query, CSRF, flash
+│   ├── header.php         # Layout header + sidebar
+│   ├── footer.php         # Layout footer
+│   └── product_form.php   # Partial formulir produk (tambah/edit)
+└── assets/
+    ├── css/app.css        # Gaya tambahan
+    ├── js/app.js          # Interaksi UI (sidebar, konfirmasi hapus, dll.)
+    └── vendor/
+        ├── tailwind.min.js  # Tailwind CSS (lokal, tanpa internet)
+        └── lucide.min.js    # Lucide Icons (lokal, tanpa internet)</code></pre>
+
+  <div class="note">
+    <b>Tanpa build tool:</b> tidak ada <code>composer install</code> maupun <code>npm install</code>.
+    Tailwind dan Lucide sudah disimpan di <code>assets/vendor/</code>, jadi UI tetap rapi tanpa internet.
+  </div>
+</section>
+
+<!-- ============ 4 DATABASE ============ -->
+<section class="section">
+  <h2><span class="num">4.</span>Struktur Database</h2>
+  <p>Database: <code>pantauexp</code> — satu tabel: <code>products</code>.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:30%">Kolom</th><th style="width:38%">Tipe</th><th>Keterangan</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td><code>INT UNSIGNED AUTO_INCREMENT</code></td><td>Primary key</td></tr>
+      <tr><td><code>name</code></td><td><code>VARCHAR(100) NOT NULL</code></td><td>Nama produk</td></tr>
+      <tr><td><code>brand</code></td><td><code>VARCHAR(100) NULL</code></td><td>Merek (opsional)</td></tr>
+      <tr><td><code>category</code></td><td><code>ENUM(...) NOT NULL</code></td><td>Makanan, Minuman, Obat-obatan, Kosmetik, Kebutuhan Rumah Tangga</td></tr>
+      <tr><td><code>quantity</code></td><td><code>INT UNSIGNED NOT NULL DEFAULT 1</code></td><td>Jumlah unit</td></tr>
+      <tr><td><code>expiry_date</code></td><td><code>DATE NOT NULL</code></td><td>Tanggal kedaluwarsa</td></tr>
+      <tr><td><code>notes</code></td><td><code>VARCHAR(500) NULL</code></td><td>Catatan (opsional)</td></tr>
+      <tr><td><code>created_at</code></td><td><code>DATETIME DEFAULT CURRENT_TIMESTAMP</code></td><td>Waktu dibuat</td></tr>
+      <tr><td><code>updated_at</code></td><td><code>DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE ...</code></td><td>Waktu diperbarui</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>Indeks:</b> <code>idx_expiry_date</code>, <code>idx_category</code>, <code>idx_name</code>.
+  Kolom <b>status tidak disimpan</b> di database; status selalu dihitung saat halaman dibuka.</p>
+</section>
+
+<!-- ============ 5 KONFIGURASI ============ -->
+<section class="section">
+  <h2><span class="num">5.</span>Konfigurasi</h2>
+  <p>Pengaturan ada di <code>config/config.php</code>:</p>
+  <pre><code>define('DB_HOST', '127.0.0.1');
+define('DB_PORT', '3306');
+define('DB_NAME', 'pantauexp');
+define('DB_USER', 'root');
+define('DB_PASS', '');       // isi password MySQL Anda jika ada</code></pre>
+
+  <p>Nilai ini juga dapat diatur lewat environment variable, berguna untuk Laragon/XAMPP dengan password berbeda
+  atau untuk hosting:</p>
+
+  <table>
+    <thead><tr><th style="width:45%">Variabel</th><th>Nilai default</th></tr></thead>
+    <tbody>
+      <tr><td><code>PANTAUEXP_DB_HOST</code></td><td><code>127.0.0.1</code></td></tr>
+      <tr><td><code>PANTAUEXP_DB_PORT</code></td><td><code>3306</code></td></tr>
+      <tr><td><code>PANTAUEXP_DB_NAME</code></td><td><code>pantauexp</code></td></tr>
+      <tr><td><code>PANTAUEXP_DB_USER</code></td><td><code>root</code></td></tr>
+      <tr><td><code>PANTAUEXP_DB_PASS</code></td><td><i>(kosong)</i></td></tr>
+    </tbody>
+  </table>
+
+  <p>Zona waktu aplikasi diatur ke <b>Asia/Makassar (WITA)</b> di <code>config/config.php</code>.
+  Batas "segera kedaluwarsa" ada di konstanta <code>SOON_DAYS</code> (30 hari).</p>
+</section>
+
+<!-- ============ 6 CARA MENJALANKAN ============ -->
+<section class="section">
+  <h2><span class="num">6.</span>Cara Menjalankan Aplikasi</h2>
+
+  <h3>Ringkasan cepat (3 langkah)</h3>
+  <table>
+    <thead><tr><th style="width:12%">Langkah</th><th style="width:46%">Yang dilakukan</th><th>Hasil</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Impor <code>database.sql</code></td><td>Database <code>pantauexp</code>, tabel <code>products</code>, dan 13 produk demo</td></tr>
+      <tr><td>2</td><td>Jalankan <code>start.bat</code> atau <code>php -S 0.0.0.0:8000</code></td><td>Server lokal aktif di port 8000</td></tr>
+      <tr><td>3</td><td>Buka <code>http://127.0.0.1:8000</code></td><td>Dashboard siap dipakai, tanpa login</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>Prasyarat:</b> PHP 8.0+ dengan ekstensi <code>pdo_mysql</code>, MySQL 8 (atau MariaDB 10.4+),
+  dan browser modern.</p>
+
+  <h3>1. Siapkan database</h3>
+  <p>Pastikan server MySQL berjalan (di Laragon: klik <b>Start All</b>), lalu impor <code>database.sql</code>:</p>
+  <pre><code>mysql -u root -p &lt; database.sql</code></pre>
+  <p>Jika <code>mysql</code> tidak dikenali di PowerShell, gunakan path lengkap Laragon:</p>
+  <pre><code>&amp; "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe" -u root &lt; database.sql</code></pre>
+  <p>Perintah ini membuat database, tabel, dan mengisi 13 produk demo. Tanggal demo dibuat relatif terhadap hari
+  impor sehingga keempat status langsung terlihat. Untuk <b>reset data demo</b>, jalankan ulang perintah impor.</p>
+
+  <h3>2. Jalankan aplikasi</h3>
+  <p><b>Opsi A — Windows (paling mudah):</b> klik dua kali <code>start.bat</code>. Skrip mencari PHP dari
+  Laragon/XAMPP otomatis, mendeteksi IP LAN, menyalakan server di jendela terpisah, menunggu sampai siap,
+  lalu membuka <code>http://127.0.0.1:8000</code>.</p>
+  <p><b>Opsi B — Terminal, jika PHP ada di PATH:</b></p>
+  <pre><code>cd PantauExp
+php -S 0.0.0.0:8000</code></pre>
+  <p>Buka <code>http://127.0.0.1:8000</code>. Gunakan <code>127.0.0.1</code>, bukan <code>localhost</code>,
+  agar tidak tertukar antara IPv4 dan IPv6. Bind ke <code>0.0.0.0</code> agar bisa diakses device lain.</p>
+  <p><b>Opsi C — Laragon/XAMPP lewat Apache:</b> letakkan folder <code>PantauExp</code> di direktori web
+  (<code>laragon/www</code> atau <code>htdocs</code>), lalu buka <code>http://localhost/PantauExp/</code>.</p>
+
+  <h3>3. Akses dari device lain (jaringan yang sama)</h3>
+  <ol>
+    <li>Pastikan komputer server dan device lain terhubung ke jaringan/Wi-Fi yang sama.</li>
+    <li>Jalankan <code>start.bat</code>. Jendela skrip menampilkan dua alamat, contoh:
+      <pre><code>Lokal     : http://127.0.0.1:8000
+Jaringan  : http://192.168.1.130:8000</code></pre>
+    </li>
+    <li>Buka alamat <b>Jaringan</b> tersebut di browser device lain.</li>
+    <li>Jika belum bisa dibuka, kemungkinan firewall Windows memblokir port 8000. Jawab <b>Y</b> pada pertanyaan
+    "Buka firewall sekarang?" saat menjalankan <code>start.bat</code>, atau jalankan <code>allow_firewall.bat</code>
+    sebagai administrator.</li>
+  </ol>
+
+  <div class="note">
+    <b>Perhatian:</b> IP LAN bisa berubah (DHCP). Jika port 8000 sudah dipakai server lama, tutup jendela
+    "PantauExp Server" lalu jalankan <code>start.bat</code> lagi. Jangan membuka port ini ke internet tanpa
+    proteksi karena aplikasi tidak memiliki login.
+  </div>
+
+  <h3>4. Mulai menggunakan</h3>
+  <ul>
+    <li>Buka <b>Dashboard</b> untuk melihat ringkasan.</li>
+    <li>Klik <b>Tambah Produk</b> untuk mencatat produk baru.</li>
+    <li>Gunakan <b>Produk</b> untuk mencari, memfilter, melihat detail, mengedit, atau menghapus produk.</li>
+  </ul>
+
+  <h3>5. Demo live</h3>
+  <p>Aplikasi juga berjalan di hosting gratis: <b>https://pantauexp.infinityfreeapp.com</b>.
+  Di hosting, sesuaikan <code>config/config.php</code> dengan host, nama database, user, dan password dari panel
+  hosting. Kosongkan/no-op <code>CREATE DATABASE</code> saat mengimpor <code>database.sql</code> karena user
+  hosting gratis tidak boleh membuat database.</p>
+</section>
+
+<!-- ============ 7 CARA KERJA ============ -->
+<section class="section">
+  <h2><span class="num">7.</span>Cara Kerja Aplikasi</h2>
+  <p>Aplikasi tidak memakai framework maupun build tool. Setiap halaman adalah skrip PHP mandiri yang dijalankan
+  <b>satu kali per permintaan</b>: membaca input, mengambil data dari MySQL, lalu mencetak HTML lengkap. Tidak ada
+  state di server selain session (untuk token CSRF dan pesan flash).</p>
+
+  <h3>1. Siklus satu permintaan</h3>
+  <pre><code>Browser (GET/POST)
+   │
+   ├── index.php, products.php, product_create.php, product_show.php,
+   │   product_edit.php, product_delete.php
+   │        │
+   │        ├── includes/functions.php   → helper: e(), status, validasi, query
+   │        │        └── config/database.php → koneksi PDO (singleton)
+   │        │                 └── MySQL: pantauexp.products
+   │        ├── includes/header.php      → layout, sidebar, pesan flash
+   │        └── includes/footer.php      → pemuatan Lucide + app.js
+   │
+   └── HTML + CSS + JS dikirim kembali ke browser</code></pre>
+
+  <ol>
+    <li>Halaman memanggil <code>includes/functions.php</code>, yang otomatis membuka koneksi database lewat <code>db()</code>.</li>
+    <li>Input dibaca dari <code>$_GET</code> (pencarian, filter, <code>id</code>) atau <code>$_POST</code> (formulir).</li>
+    <li>Untuk POST: token CSRF diverifikasi → data divalidasi → <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code> dijalankan dengan prepared statement → pesan flash disimpan di session → <b>redirect</b> (pola POST–Redirect–GET, sehingga refresh tidak mengirim ulang data).</li>
+    <li>Data diambil dengan query <code>SELECT</code> dan di-escape saat dicetak.</li>
+    <li>Setiap baris produk dihitung statusnya saat halaman dirender.</li>
+    <li><code>header.php</code> membungkus konten dengan sidebar dan navigasi; <code>footer.php</code> memuat ikon Lucide serta <code>app.js</code>.</li>
+  </ol>
+
+  <h3>2. Perhitungan status (inti aplikasi)</h3>
+  <p>Kolom <b>status tidak disimpan di database</b>. Yang disimpan hanya <code>expiry_date</code>, dan status
+  dihitung ulang setiap kali halaman dibuka:</p>
+
+  <table>
+    <thead><tr><th style="width:34%">Fungsi</th><th>Tugas</th></tr></thead>
+    <tbody>
+      <tr><td><code>today()</code></td><td>Tanggal hari ini di zona <b>Asia/Makassar</b> (WITA), format <code>Y-m-d</code></td></tr>
+      <tr><td><code>days_left($expiry)</code></td><td>Selisih hari: positif (masih depan), <code>0</code> (hari ini), negatif (sudah lewat)</td></tr>
+      <tr><td><code>product_status($expiry)</code></td><td>Mengubah selisih hari menjadi <code>safe</code>, <code>soon</code>, <code>today</code>, atau <code>expired</code></td></tr>
+      <tr><td><code>status_meta($status)</code></td><td>Label, warna badge, dan warna titik status</td></tr>
+      <tr><td><code>get_stats()</code></td><td>Menghitung jumlah tiap status untuk dashboard</td></tr>
+    </tbody>
+  </table>
+
+  <p>Contoh dengan tanggal hari ini <b>12 Desember 2026</b>:</p>
+  <table>
+    <thead><tr><th><code>expiry_date</code></th><th><code>days_left()</code></th><th>Status</th><th>Tampilan</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-11</td><td>−1</td><td><code>expired</code></td><td><span class="pill p-exp">Kedaluwarsa</span></td></tr>
+      <tr><td>2026-12-12</td><td>0</td><td><code>today</code></td><td><span class="pill p-today">Kedaluwarsa Hari Ini</span></td></tr>
+      <tr><td>2026-12-13</td><td>1</td><td><code>soon</code></td><td><span class="pill p-soon">Segera Kedaluwarsa</span></td></tr>
+      <tr><td>2027-01-11</td><td>30</td><td><code>soon</code></td><td><span class="pill p-soon">Segera Kedaluwarsa</span></td></tr>
+      <tr><td>2027-01-12</td><td>31</td><td><code>safe</code></td><td><span class="pill p-safe">Aman</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Konsekuensi desain</h3>
+  <ul>
+    <li><b>Tidak perlu cron job atau pembaruan manual.</b> Saat tanggal berganti, produk "Segera" otomatis menjadi "Kedaluwarsa Hari Ini", lalu "Kedaluwarsa".</li>
+    <li><b>Filter status dijalankan di PHP</b>, bukan di SQL, karena hasilnya bergantung pada tanggal hari ini. Query mengambil data lebih dulu, lalu <code>array_filter()</code> menyaring baris.</li>
+    <li><b>Statistik</b> dihitung dari satu query (<code>SELECT expiry_date FROM products</code>), lalu dikelompokkan per status.</li>
+  </ul>
+
+  <h3>3. Session, CSRF, dan pesan flash</h3>
+  <ul>
+    <li><code>session_start()</code> menyimpan token CSRF dan pesan sekali tampil.</li>
+    <li>Token dibuat dengan <code>random_bytes(32)</code> dan dibandingkan memakai <code>hash_equals()</code>.</li>
+    <li>Setelah aksi, halaman melakukan redirect; pesan diambil sekali oleh <code>get_flash()</code> lalu dihapus, sehingga tidak muncul lagi saat refresh.</li>
+    <li>Token tidak cocok → permintaan ditolak dengan pesan "Sesi formulir tidak valid".</li>
+  </ul>
+
+  <h3>4. Lapisan tampilan</h3>
+  <ul>
+    <li><b>Tailwind CSS</b> dijalankan dari <code>assets/vendor/tailwind.min.js</code> dan membuat kelas utilitas saat halaman dimuat; <code>assets/css/app.css</code> menambah penyesuaian kecil.</li>
+    <li><b>Lucide Icons</b> dirender oleh <code>assets/js/app.js</code> dengan mengganti elemen <code>data-lucide</code> menjadi SVG.</li>
+    <li><code>app.js</code> juga menangani buka/tutup sidebar di HP, konfirmasi hapus, hitung karakter catatan, dan auto-hide notifikasi.</li>
+  </ul>
+</section>
+
+<!-- ============ 8 ALUR KERJA ============ -->
+<section class="section">
+  <h2><span class="num">8.</span>Alur Kerja Aplikasi</h2>
+
+  <h3>A. Alur pengguna secara keseluruhan</h3>
+  <pre><code>Buka aplikasi → Dashboard (index.php)
+     │              ├── kartu Total / Aman / Segera / Kedaluwarsa
+     │              ├── daftar "Perlu Perhatian" (expired, today, soon)
+     │              └── ringkasan distribusi status
+     │
+     ├── Tambah Produk (product_create.php)
+     │        └── isi formulir → validasi → simpan → notifikasi → Daftar Produk
+     │
+     └── Produk (products.php)
+              ├── cari nama/merek, filter kategori, filter status, urutkan
+              ├── klik produk → Detail (product_show.php)
+              │        ├── Edit (product_edit.php) → simpan → kembali ke Detail
+              │        └── Hapus → konfirmasi → data terhapus → Daftar Produk
+              └── tambah produk baru dari halaman ini</code></pre>
+
+  <h3>B. Alur menambah produk</h3>
+  <ol>
+    <li>Pengguna membuka <b>Tambah Produk</b> (<code>product_create.php</code>). Formulir tampil kosong dengan jumlah default <code>1</code>.</li>
+    <li>Pengguna mengisi nama, merek (opsional), kategori, jumlah, tanggal kedaluwarsa, dan catatan (opsional).</li>
+    <li>Saat <b>Simpan Produk</b> ditekan, server memeriksa token CSRF.</li>
+    <li><code>validate_product()</code> memvalidasi seluruh isian. Bila ada yang salah, formulir tampil lagi <b>dengan data yang sudah diisi</b> dan daftar pesan error; tidak ada data yang disimpan.</li>
+    <li>Bila valid, data disimpan dengan <code>INSERT</code> (prepared statement), pesan sukses disimpan di session, lalu pengguna diarahkan ke <b>Daftar Produk</b>.</li>
+    <li>Produk baru langsung tampil dengan badge status hasil perhitungan tanggal.</li>
+  </ol>
+
+  <h3>C. Alur mengedit produk</h3>
+  <ol>
+    <li>Dari Daftar Produk atau halaman Detail, klik <b>Edit</b> → <code>product_edit.php?id=...</code>.</li>
+    <li>ID divalidasi; bila tidak ada, pengguna dikembalikan ke daftar dengan pesan "Produk tidak ditemukan".</li>
+    <li>Formulir terisi data lama. Setelah <b>Simpan Perubahan</b>, alurnya sama seperti tambah (CSRF → validasi → <code>UPDATE</code>), lalu diarahkan ke halaman Detail yang sudah diperbarui.</li>
+  </ol>
+
+  <h3>D. Alur menghapus produk</h3>
+  <ol>
+    <li>Klik ikon <b>Hapus</b> → browser menampilkan dialog konfirmasi (atribut <code>data-confirm</code>).</li>
+    <li>Bila disetujui, formulir mengirim <b>POST</b> berisi <code>id</code> dan token CSRF ke <code>product_delete.php</code>.</li>
+    <li>Server menolak permintaan tanpa token yang sah, lalu menghapus baris dan menampilkan notifikasi.</li>
+    <li>Menghapus lewat URL/<code>GET</code> tidak akan bekerja — handler hanya menerima POST.</li>
+  </ol>
+
+  <h3>E. Alur harian (otomatis, tanpa aksi pengguna)</h3>
+  <pre><code>Hari berganti (Asia/Makassar)
+        │
+        ▼
+Halaman dibuka → today() dan days_left() dihitung ulang
+        │
+        ▼
+Badge, kartu statistik, filter, dan "Perlu Perhatian" ikut berubah
+        │
+        ▼
+Aman (31 hari) → Segera (30 hari) → Hari Ini (0 hari) → Kedaluwarsa (−1 hari)</code></pre>
+
+  <h3>F. Ringkasan status dalam satu diagram</h3>
+  <pre><code>            expiry_date
+                 │
+        ┌────────┴─────────┐
+        │        │         │
+   days &lt; 0   days = 0   1 ≤ days ≤ 30        days &gt; 30
+        │        │         │                    │
+   Kedaluwarsa  Hari Ini  Segera Kedaluwarsa    Aman
+     (merah)    (oranye)      (kuning)          (pink)</code></pre>
+</section>
+
+<!-- ============ 9 KEAMANAN ============ -->
+<section class="section">
+  <h2><span class="num">9.</span>Keamanan &amp; Validasi</h2>
+  <ul>
+    <li>Seluruh query menggunakan <b>PDO prepared statements</b> (tanpa konkatenasi input).</li>
+    <li>Semua output di-escape dengan <code>htmlspecialchars</code> (<code>e()</code>).</li>
+    <li>Formulir tambah/edit/hapus dilindungi <b>token CSRF</b>; hapus hanya menerima <b>POST</b>.</li>
+    <li>Validasi server-side: nama wajib (≤100 karakter), kategori harus valid, jumlah 1–1.000.000, tanggal harus format <code>Y-m-d</code> yang wajar, catatan ≤500 karakter.</li>
+    <li>Pesan error koneksi database tidak menampilkan kredensial.</li>
+  </ul>
+
+  <h3>Status pengerjaan</h3>
+  <table>
+    <thead><tr><th style="width:52%">Bagian</th><th>Kondisi</th></tr></thead>
+    <tbody>
+      <tr><td>CRUD produk, pencarian, filter, urutan</td><td>Berfungsi</td></tr>
+      <tr><td>Perhitungan status harian</td><td>Berfungsi, tanpa cron</td></tr>
+      <tr><td>Tampilan responsif (desktop &amp; ponsel)</td><td>Berfungsi</td></tr>
+      <tr><td>Data demo 13 produk</td><td>Tersedia di <code>database.sql</code></td></tr>
+      <tr><td>Demo live</td><td>https://pantauexp.infinityfreeapp.com</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    PantauExp — Sistem Pemantauan Kedaluwarsa Produk · Dokumentasi dibuat dari <code>README.md</code> ·
+    Zona waktu Asia/Makassar (WITA) · 12 Desember 2026
+  </div>
+</section>
+
+</body>
+</html>

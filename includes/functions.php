@@ -131,7 +131,7 @@ function status_meta(string $status): array
         'expired' => ['label' => 'Kedaluwarsa', 'badge' => 'bg-red-50 text-red-700 ring-red-200', 'dot' => 'bg-red-500'],
         'today'   => ['label' => 'Kedaluwarsa Hari Ini', 'badge' => 'bg-orange-50 text-orange-700 ring-orange-200', 'dot' => 'bg-orange-500'],
         'soon'    => ['label' => 'Segera Kedaluwarsa', 'badge' => 'bg-amber-50 text-amber-700 ring-amber-200', 'dot' => 'bg-amber-500'],
-        default   => ['label' => 'Aman', 'badge' => 'bg-emerald-50 text-emerald-700 ring-emerald-200', 'dot' => 'bg-emerald-500'],
+        default   => ['label' => 'Aman', 'badge' => 'bg-pink-50 text-pink-600 ring-pink-200', 'dot' => 'bg-pink-500'],
     };
 }
 

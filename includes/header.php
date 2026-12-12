@@ -17,7 +17,7 @@ $navItems = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?> — <?= e(APP_NAME) ?></title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2310b981'/><path d='M28 52l14 14 30-30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ec4899'/><path d='M28 52l14 14 30-30' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
     <script src="assets/vendor/tailwind.min.js"></script>
     <script>
         tailwind.config = {
@@ -40,7 +40,7 @@ $navItems = [
     <!-- Sidebar -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0">
         <div class="flex h-16 items-center gap-3 border-b border-slate-100 px-6">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-500 text-white shadow-sm">
                 <i data-lucide="scan-barcode" class="h-5 w-5"></i>
             </span>
             <div>
@@ -56,22 +56,22 @@ $navItems = [
                 <a href="<?= e($item['href']) ?>"
                    class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition
                           <?= $isActive
-                                ? 'bg-emerald-50 text-emerald-700'
+                                ? 'bg-pink-50 text-pink-600'
                                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' ?>">
-                    <i data-lucide="<?= e($item['icon']) ?>" class="h-[18px] w-[18px] <?= $isActive ? 'text-emerald-600' : 'text-slate-400' ?>"></i>
+                    <i data-lucide="<?= e($item['icon']) ?>" class="h-[18px] w-[18px] <?= $isActive ? 'text-pink-500' : 'text-slate-400' ?>"></i>
                     <?= e($item['label']) ?>
                 </a>
             <?php endforeach; ?>
         </nav>
 
         <div class="absolute inset-x-0 bottom-0 p-4">
-            <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 p-4 text-white">
+            <div class="rounded-2xl bg-gradient-to-br from-pink-500 to-pink-600 p-4 text-white">
                 <div class="flex items-center gap-2">
                     <i data-lucide="clock" class="h-4 w-4"></i>
                     <p class="text-xs font-semibold">Zona Waktu</p>
                 </div>
                 <p class="mt-1 text-sm font-medium">Asia/Makassar (WITA)</p>
-                <p class="mt-0.5 text-xs text-emerald-100"><?= e(format_date(today())) ?></p>
+                <p class="mt-0.5 text-xs text-pink-100"><?= e(format_date(today())) ?></p>
             </div>
         </div>
     </aside>
@@ -88,7 +88,7 @@ $navItems = [
                 <h1 class="truncate text-lg font-semibold text-slate-900"><?= e($pageTitle) ?></h1>
             </div>
             <div class="ml-auto flex items-center gap-2">
-                <a href="product_create.php" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                <a href="product_create.php" class="inline-flex items-center gap-2 rounded-xl bg-pink-500 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-pink-600">
                     <i data-lucide="plus" class="h-4 w-4"></i>
                     <span class="hidden sm:inline">Tambah Produk</span>
                 </a>
@@ -101,7 +101,7 @@ $navItems = [
                      class="mb-5 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm
                             <?= $flash['type'] === 'error'
                                 ? 'border-red-200 bg-red-50 text-red-700'
-                                : 'border-emerald-200 bg-emerald-50 text-emerald-700' ?>">
+                                : 'border-pink-200 bg-pink-50 text-pink-600' ?>">
                     <i data-lucide="<?= $flash['type'] === 'error' ? 'alert-circle' : 'check-circle-2' ?>" class="mt-0.5 h-4 w-4 shrink-0"></i>
                     <span class="flex-1"><?= e($flash['message']) ?></span>
                     <button type="button" onclick="document.getElementById('flashMessage').remove()" class="text-current/60 hover:text-current" aria-label="Tutup">

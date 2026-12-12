@@ -35,7 +35,7 @@ function db(): PDO
             . 'display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}'
             . '.box{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:32px;'
             . 'max-width:560px;box-shadow:0 10px 30px rgba(15,23,42,.06)}'
-            . 'h1{font-size:20px;margin:0 0 12px;color:#047857}code{background:#f1f5f9;'
+            . 'h1{font-size:20px;margin:0 0 12px;color:#db2777}code{background:#f1f5f9;'
             . 'padding:2px 6px;border-radius:6px;font-size:13px}</style></head><body><div class="box">'
             . '<h1>Koneksi database gagal</h1>'
             . '<p>Aplikasi tidak dapat terhubung ke MySQL. Pastikan server MySQL berjalan dan '

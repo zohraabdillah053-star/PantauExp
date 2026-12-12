@@ -19,7 +19,7 @@ Dibangun dengan **PHP Native 8+**, **MySQL**, **PDO (prepared statements)**, **T
 
 | Status | Kondisi | Label |
 |---|---|---|
-| **Aman** | Lebih dari 30 hari lagi | Hijau |
+| **Aman** | Lebih dari 30 hari lagi | Pink |
 | **Segera Kedaluwarsa** | 0–30 hari lagi | Kuning |
 | **Kedaluwarsa Hari Ini** | Tanggal kedaluwarsa = hari ini | Oranye (label khusus) |
 | **Kedaluwarsa** | Tanggal sudah terlewati | Merah |
@@ -39,6 +39,8 @@ PantauExp/
 ├── product_edit.php       # Formulir edit produk
 ├── product_delete.php     # Handler hapus (POST + CSRF)
 ├── database.sql           # Skema database + data demo
+├── start.bat              # Jalankan server lokal + akses LAN
+├── allow_firewall.bat     # Buka port 8000 di firewall Windows
 ├── config/
 │   ├── config.php         # Konfigurasi DB, zona waktu, batas status
 │   └── database.php       # Koneksi PDO
@@ -129,30 +131,51 @@ Perintah ini membuat database `pantauexp`, tabel `products`, dan mengisi 13 prod
 
 **Opsi A — Windows (paling mudah):**
 
-Klik dua kali **`start.bat`** di folder project. Skrip akan mencari PHP dari Laragon/XAMPP secara otomatis, menyalakan server di jendela terpisah, menunggu sampai siap, lalu membuka <http://127.0.0.1:8000> di browser.
+Klik dua kali **`start.bat`** di folder project. Skrip akan mencari PHP dari Laragon/XAMPP secara otomatis, mendeteksi IP LAN, menyalakan server di jendela terpisah, menunggu sampai siap, lalu membuka <http://127.0.0.1:8000> di browser. Alamat untuk device lain juga ditampilkan di jendela skrip.
 
 **Opsi B — Terminal, jika `php` ada di PATH:**
 
 ```bash
 cd PantauExp
-php -S 127.0.0.1:8000
+php -S 0.0.0.0:8000
 ```
 
-Buka **<http://127.0.0.1:8000>**. Gunakan `127.0.0.1`, bukan `localhost`, agar tidak tertukar antara IPv4 dan IPv6.
+Buka **<http://127.0.0.1:8000>**. Gunakan `127.0.0.1`, bukan `localhost`, agar tidak tertukar antara IPv4 dan IPv6. Bind ke `0.0.0.0` (bukan `127.0.0.1`) agar aplikasi bisa diakses dari device lain di jaringan yang sama.
 
 Jika muncul pesan *`php : The term 'php' is not recognized`*, artinya PHP belum masuk PATH. Gunakan `start.bat`, atau panggil PHP dengan path lengkap, misalnya di Laragon:
 
 ```powershell
-& "C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe" -S 127.0.0.1:8000
+& "C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe" -S 0.0.0.0:8000
 ```
 
 Cara permanen (sekali saja): tambahkan folder PHP ke **Environment Variables → Path** (User), lalu buka terminal baru.
 
 **Opsi C — Laragon / XAMPP (via Apache):**
 
-Letakkan folder `PantauExp` di direktori web (`laragon/www` atau `htdocs`), lalu buka `http://localhost/PantauExp/`.
+Letakkan folder `PantauExp` di direktori web (`laragon/www` atau `htdocs`), lalu buka `http://localhost/PantauExp/`. Agar bisa diakses device lain, jalankan Apache dengan **Listen** `0.0.0.0:80` dan pastikan firewall mengizinkan port 80 (Laragon: menu **Preferences → Apache → Allow access from LAN**, atau klik kanan tray → **www → Allow LAN**).
 
-### 3. Mulai menggunakan
+### 3. Akses dari device lain (jaringan yang sama)
+
+1. Pastikan komputer server dan device lain (HP/laptop) terhubung ke **jaringan/Wi-Fi yang sama**.
+2. Jalankan `start.bat`. Jendela skrip menampilkan dua alamat, contoh:
+   ```
+   Lokal     : http://127.0.0.1:8000
+   Jaringan  : http://192.168.1.130:8000
+   ```
+3. Buka alamat **Jaringan** tersebut di browser device lain, misalnya `http://192.168.1.130:8000`.
+4. Jika belum bisa dibuka, kemungkinan **firewall Windows** memblokir port 8000. Saat pertama menjalankan `start.bat`, jawab **Y** pada pertanyaan "Buka firewall sekarang?" lalu klik **Yes** pada dialog UAC. Bisa juga jalankan `allow_firewall.bat` secara manual (klik kanan → **Run as administrator**), atau buka port dengan perintah:
+   ```powershell
+   netsh advfirewall firewall add rule name="PantauExp PHP Server (TCP 8000)" dir=in action=allow protocol=TCP localport=8000
+   ```
+
+Catatan:
+
+- IP LAN bisa berubah jika komputer memakai DHCP. Cek ulang alamat di jendela `start.bat` atau dengan `ipconfig`.
+- Jika port 8000 sudah dipakai server lama, tutup jendela **"PantauExp Server"** terlebih dahulu lalu jalankan `start.bat` lagi supaya server mendengarkan di semua interface.
+- Sebagian jaringan publik/kantor mengaktifkan **client isolation** sehingga antar-device tidak bisa saling terhubung. Gunakan hotspot/Wi-Fi rumah untuk pengujian.
+- Hanya perangkat di jaringan yang sama yang bisa mengakses. Jangan membuka port ini langsung ke internet tanpa proteksi, karena aplikasi tidak memiliki login.
+
+### 4. Mulai menggunakan
 
 - Buka **Dashboard** untuk melihat ringkasan.
 - Klik **Tambah Produk** untuk mencatat produk baru.

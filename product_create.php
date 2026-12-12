@@ -50,7 +50,7 @@ require __DIR__ . '/includes/header.php';
 
 <div class="animate-fade-up mx-auto max-w-3xl">
     <div class="mb-5 flex items-center gap-2 text-sm text-slate-400">
-        <a href="products.php" class="hover:text-emerald-600">Produk</a>
+        <a href="products.php" class="hover:text-pink-500">Produk</a>
         <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
         <span class="font-medium text-slate-600">Tambah Produk</span>
     </div>

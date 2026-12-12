@@ -4,7 +4,7 @@
  * Variabel yang diharapkan: $data, $errors, $formAction, $submitLabel, $isEdit.
  */
 $fieldClass = 'w-full rounded-xl border bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-2';
-$okClass    = 'border-slate-200 focus:border-emerald-400 focus:ring-emerald-100';
+$okClass    = 'border-slate-200 focus:border-pink-400 focus:ring-pink-100';
 $errClass   = 'border-red-300 bg-red-50/50 focus:border-red-400 focus:ring-red-100';
 ?>
 <form method="post" action="<?= e($formAction) ?>" class="space-y-5" novalidate>
@@ -87,7 +87,7 @@ $errClass   = 'border-red-300 bg-red-50/50 focus:border-red-400 focus:ring-red-1
             Batal
         </a>
         <button type="submit"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-pink-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-pink-600">
             <i data-lucide="<?= $isEdit ? 'save' : 'plus' ?>" class="h-4 w-4"></i>
             <?= e($submitLabel) ?>
         </button>

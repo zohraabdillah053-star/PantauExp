@@ -26,7 +26,7 @@ $cards = [
         'label' => 'Produk Aman',
         'value' => $stats['safe'],
         'icon'  => 'shield-check',
-        'tone'  => 'bg-emerald-100 text-emerald-700',
+        'tone'  => 'bg-pink-100 text-pink-600',
         'href'  => 'products.php?status=safe',
         'hint'  => 'Lebih dari 30 hari',
     ],
@@ -54,18 +54,18 @@ require __DIR__ . '/includes/header.php';
 <div class="animate-fade-up space-y-6">
 
     <!-- Sambutan -->
-    <section class="overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-600 to-emerald-700 px-6 py-6 text-white shadow-sm sm:px-8">
+    <section class="overflow-hidden rounded-2xl border border-pink-100 bg-gradient-to-r from-pink-500 to-pink-600 px-6 py-6 text-white shadow-sm sm:px-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Selamat datang kembali</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-pink-100">Selamat datang kembali</p>
                 <h2 class="mt-1 text-xl font-bold sm:text-2xl">Pantau kedaluwarsa produk Anda</h2>
-                <p class="mt-1 max-w-xl text-sm text-emerald-50">
+                <p class="mt-1 max-w-xl text-sm text-pink-50">
                     Catat makanan, minuman, obat, kosmetik, dan kebutuhan rumah tangga dalam satu tempat.
                     Status produk diperbarui otomatis setiap hari.
                 </p>
             </div>
             <a href="product_create.php"
-               class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 shadow-sm transition hover:bg-emerald-50">
+               class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-pink-600 shadow-sm transition hover:bg-pink-50">
                 <i data-lucide="plus" class="h-4 w-4"></i>
                 Tambah Produk
             </a>
@@ -76,7 +76,7 @@ require __DIR__ . '/includes/header.php';
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <?php foreach ($cards as $card): ?>
             <a href="<?= e($card['href']) ?>"
-               class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
+               class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-pink-200 hover:shadow-md">
                 <div class="flex items-start justify-between">
                     <div>
                         <p class="text-sm font-medium text-slate-500"><?= e($card['label']) ?></p>
@@ -103,12 +103,12 @@ require __DIR__ . '/includes/header.php';
                     <h3 class="text-base font-semibold text-slate-900">Perlu Perhatian</h3>
                     <p class="text-xs text-slate-400">Produk yang kedaluwarsa atau hampir kedaluwarsa</p>
                 </div>
-                <a href="products.php" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700">Lihat semua</a>
+                <a href="products.php" class="text-sm font-semibold text-pink-500 hover:text-pink-600">Lihat semua</a>
             </div>
 
             <?php if (!$attention): ?>
                 <div class="flex flex-col items-center justify-center px-6 py-14 text-center">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-pink-50 text-pink-500">
                         <i data-lucide="party-popper" class="h-6 w-6"></i>
                     </span>
                     <p class="mt-3 text-sm font-semibold text-slate-700">Semua produk aman</p>
@@ -124,7 +124,7 @@ require __DIR__ . '/includes/header.php';
                         <li class="flex items-center gap-4 px-5 py-3.5">
                             <span class="h-2.5 w-2.5 shrink-0 rounded-full <?= e($meta['dot']) ?>"></span>
                             <div class="min-w-0 flex-1">
-                                <a href="product_show.php?id=<?= (int) $row['id'] ?>" class="block truncate text-sm font-semibold text-slate-800 hover:text-emerald-700">
+                                <a href="product_show.php?id=<?= (int) $row['id'] ?>" class="block truncate text-sm font-semibold text-slate-800 hover:text-pink-600">
                                     <?= e($row['name']) ?>
                                 </a>
                                 <p class="truncate text-xs text-slate-400">
@@ -152,7 +152,7 @@ require __DIR__ . '/includes/header.php';
             <?php
             $total = max(1, $stats['total']);
             $bars = [
-                ['label' => 'Aman', 'value' => $stats['safe'], 'class' => 'bg-emerald-500'],
+                ['label' => 'Aman', 'value' => $stats['safe'], 'class' => 'bg-pink-500'],
                 ['label' => 'Segera Kedaluwarsa', 'value' => $stats['soon'], 'class' => 'bg-amber-500'],
                 ['label' => 'Kedaluwarsa', 'value' => $stats['expired'], 'class' => 'bg-red-500'],
             ];
@@ -174,11 +174,11 @@ require __DIR__ . '/includes/header.php';
 
             <div class="mt-6 rounded-xl bg-slate-50 p-4">
                 <div class="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                    <i data-lucide="info" class="h-4 w-4 text-emerald-600"></i>
+                    <i data-lucide="info" class="h-4 w-4 text-pink-500"></i>
                     Aturan Status
                 </div>
                 <ul class="mt-2 space-y-1.5 text-xs text-slate-500">
-                    <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Aman: lebih dari 30 hari</li>
+                    <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-pink-500"></span>Aman: lebih dari 30 hari</li>
                     <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>Segera: 0 - 30 hari</li>
                     <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>Hari ini: label khusus</li>
                     <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>Kedaluwarsa: sudah lewat</li>

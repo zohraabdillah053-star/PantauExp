@@ -39,11 +39,11 @@ require __DIR__ . '/includes/header.php';
             <div class="relative xl:col-span-4">
                 <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
                 <input type="text" name="q" value="<?= e($search) ?>" placeholder="Cari nama atau merek produk..."
-                       class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-100">
+                       class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
             </div>
 
             <div class="xl:col-span-3">
-                <select name="category" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-100">
+                <select name="category" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
                     <option value="">Semua Kategori</option>
                     <?php foreach (categories() as $cat): ?>
                         <option value="<?= e($cat) ?>" <?= $category === $cat ? 'selected' : '' ?>><?= e($cat) ?></option>
@@ -52,7 +52,7 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="xl:col-span-2">
-                <select name="status" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-100">
+                <select name="status" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
                     <?php foreach ($statusOptions as $value => $label): ?>
                         <option value="<?= e($value) ?>" <?= $status === $value ? 'selected' : '' ?>><?= e($label) ?></option>
                     <?php endforeach; ?>
@@ -60,7 +60,7 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="xl:col-span-2">
-                <select name="sort" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-2 focus:ring-emerald-100">
+                <select name="sort" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-pink-400 focus:bg-white focus:ring-2 focus:ring-pink-100">
                     <?php foreach ($sortOptions as $value => $label): ?>
                         <option value="<?= e($value) ?>" <?= $sort === $value ? 'selected' : '' ?>><?= e($label) ?></option>
                     <?php endforeach; ?>
@@ -68,7 +68,7 @@ require __DIR__ . '/includes/header.php';
             </div>
 
             <div class="flex gap-2 xl:col-span-1">
-                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700" title="Terapkan filter">
+                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-pink-500 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-pink-600" title="Terapkan filter">
                     <i data-lucide="filter" class="h-4 w-4"></i>
                 </button>
                 <?php if ($hasFilter || $sort !== 'expiry_asc'): ?>
@@ -87,7 +87,7 @@ require __DIR__ . '/includes/header.php';
                 <h2 class="text-base font-semibold text-slate-900">Data Produk</h2>
                 <p class="text-xs text-slate-400">Menampilkan <?= count($products) ?> produk<?= $hasFilter ? ' sesuai filter' : '' ?></p>
             </div>
-            <a href="product_create.php" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+            <a href="product_create.php" class="inline-flex items-center gap-2 rounded-xl bg-pink-500 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-pink-600">
                 <i data-lucide="plus" class="h-4 w-4"></i>
                 Tambah Produk
             </a>
@@ -106,7 +106,7 @@ require __DIR__ . '/includes/header.php';
                     <?php if ($hasFilter): ?>
                         <a href="products.php" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">Reset filter</a>
                     <?php endif; ?>
-                    <a href="product_create.php" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Tambah Produk</a>
+                    <a href="product_create.php" class="rounded-xl bg-pink-500 px-4 py-2 text-sm font-semibold text-white hover:bg-pink-600">Tambah Produk</a>
                 </div>
             </div>
         <?php else: ?>
@@ -130,7 +130,7 @@ require __DIR__ . '/includes/header.php';
                             ?>
                             <tr class="transition hover:bg-slate-50/60">
                                 <td class="px-5 py-3.5">
-                                    <a href="product_show.php?id=<?= (int) $row['id'] ?>" class="block font-semibold text-slate-800 hover:text-emerald-700">
+                                    <a href="product_show.php?id=<?= (int) $row['id'] ?>" class="block font-semibold text-slate-800 hover:text-pink-600">
                                         <?= e($row['name']) ?>
                                     </a>
                                     <span class="text-xs text-slate-400"><?= $row['brand'] ? e($row['brand']) : 'Tanpa merek' ?></span>
@@ -156,7 +156,7 @@ require __DIR__ . '/includes/header.php';
                                             <i data-lucide="eye" class="h-4 w-4"></i>
                                         </a>
                                         <a href="product_edit.php?id=<?= (int) $row['id'] ?>" title="Edit"
-                                           class="rounded-lg p-2 text-slate-400 transition hover:bg-emerald-50 hover:text-emerald-600">
+                                           class="rounded-lg p-2 text-slate-400 transition hover:bg-pink-50 hover:text-pink-500">
                                             <i data-lucide="pencil" class="h-4 w-4"></i>
                                         </a>
                                         <form method="post" action="product_delete.php" data-confirm="Hapus produk &quot;<?= e($row['name']) ?>&quot;? Tindakan ini tidak bisa dibatalkan." class="inline">
